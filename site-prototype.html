@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СТАЛЬПРОМ · Завод металлоконструкций · Балаково</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#15181B; --ink2:#2A2E33; --paper:#EFEDE7; --paper2:#E5E2DA;
+  --white:#FFFFFF; --steel:#6C7177; --steel-l:#9AA0A6;
+  --amber:#E8651C; --amber-d:#C24E10; --amber-l:#FCEFE6;
+  --blue:#16314A;
+  --line:rgba(21,24,27,.14); --line-2:rgba(21,24,27,.28);
+  --graphite:#1B1E22;
+  --r:2px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'PT Sans',sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.disp{font-family:'Oswald',sans-serif;font-weight:600;line-height:1.05;letter-spacing:.01em;text-transform:uppercase}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{width:100%;max-width:1240px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:14px;padding:13px 22px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:var(--r);transition:.18s;white-space:nowrap}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn-primary{background:var(--amber);border-color:var(--amber);color:#fff}
+.btn-primary:hover{background:var(--amber-d);border-color:var(--amber-d);color:#fff}
+.btn-light{border-color:rgba(255,255,255,.4);color:#fff}
+.btn-light:hover{background:#fff;color:var(--ink);border-color:#fff}
+.btn-sm{padding:9px 15px;font-size:12.5px}
+.btn-block{width:100%;justify-content:center}
+
+/* ===== placeholders (blueprint) ===== */
+.ph{position:relative;background:var(--graphite);
+  background-image:linear-gradient(rgba(232,101,28,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(232,101,28,.10) 1px,transparent 1px);
+  background-size:26px 26px;border:1px solid rgba(255,255,255,.10);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--steel-l)}
+.ph::before,.ph::after{content:"";position:absolute;width:14px;height:14px;border:1px solid rgba(255,255,255,.35)}
+.ph::before{top:8px;left:8px;border-right:none;border-bottom:none}
+.ph::after{bottom:8px;right:8px;border-left:none;border-top:none}
+.ph-label{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:13px;text-align:center;padding:0 16px;color:#B9BEC4}
+.ph-tag{position:absolute;top:8px;right:8px;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.14em;color:var(--amber);border:1px solid rgba(232,101,28,.5);padding:2px 6px;border-radius:1px}
+.r-169{aspect-ratio:16/9}.r-43{aspect-ratio:4/3}.r-11{aspect-ratio:1/1}.r-34{aspect-ratio:3/4}.r-21{aspect-ratio:2/1}
+
+/* ===== top bar ===== */
+.topbar{background:var(--ink);color:#C9CDD2;font-size:13px}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;height:38px;gap:16px}
+.topbar .tb-l{display:flex;gap:18px;flex-wrap:wrap}
+.topbar b{color:#fff;font-weight:400}
+.topbar .amber{color:var(--amber)}
+.topbar a:hover{color:#fff}
+.tb-r{display:flex;gap:16px;align-items:center}
+
+/* ===== header ===== */
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:60}
+.hdr{display:flex;align-items:center;height:74px;gap:28px}
+.logo{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.logo-mark{width:38px;height:38px;background:var(--amber);position:relative;border-radius:1px;flex-shrink:0}
+.logo-mark::before{content:"";position:absolute;inset:8px;border:2px solid #fff}
+.logo-mark::after{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:2px;background:#fff;transform:translateX(-50%)}
+.logo-txt b{font-family:'Oswald',sans-serif;font-weight:700;font-size:21px;letter-spacing:.06em;display:block;line-height:1;text-transform:uppercase}
+.logo-txt span{font-size:10.5px;letter-spacing:.18em;color:var(--steel);text-transform:uppercase}
+nav.main{display:flex;gap:4px;margin-left:auto}
+nav.main>a,.navitem>a{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:.03em;font-weight:500;padding:10px 13px;color:var(--ink2);cursor:pointer;border-radius:var(--r)}
+nav.main>a:hover,.navitem>a:hover,nav.main>a.active{color:var(--amber)}
+.navitem{position:relative}
+.dropdown{position:absolute;top:100%;left:0;background:var(--white);border:1px solid var(--line);min-width:280px;padding:8px;display:none;box-shadow:0 18px 40px rgba(21,24,27,.14);z-index:70}
+.navitem:hover .dropdown{display:block}
+.dropdown a{display:block;padding:10px 12px;font-family:'PT Sans',sans-serif;text-transform:none;font-size:15px;letter-spacing:0;border-bottom:1px solid var(--line)}
+.dropdown a:last-child{border-bottom:none}
+.dropdown a:hover{background:var(--paper);color:var(--amber)}
+.dropdown a small{display:block;color:var(--steel);font-size:12.5px}
+.hdr-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.cart-btn{position:relative;display:flex;align-items:center;gap:7px;cursor:pointer;font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:13px;letter-spacing:.04em;padding:9px 12px;border:1.5px solid var(--line-2);border-radius:var(--r)}
+.cart-btn:hover{border-color:var(--ink)}
+.cart-count{background:var(--amber);color:#fff;font-size:11px;min-width:19px;height:19px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;font-family:'PT Sans',sans-serif;font-weight:700}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.burger span{width:24px;height:2px;background:var(--ink)}
+
+/* ===== sections ===== */
+section{padding:78px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:38px;flex-wrap:wrap}
+.sec-num{font-family:'Oswald',sans-serif;color:var(--amber);font-size:14px;letter-spacing:.2em;display:block;margin-bottom:10px}
+.sec-head h2{font-size:38px}
+.eyebrow{font-family:'Oswald',sans-serif;color:var(--amber);font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+
+/* ===== hero ===== */
+.hero{background:var(--graphite);color:#fff;padding:0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;min-height:560px;position:relative;z-index:2}
+.hero-l{padding:70px 56px 70px 0;display:flex;flex-direction:column;justify-content:center}
+.hero-r{position:relative;border-left:1px solid rgba(255,255,255,.12)}
+.hero-r .ph{height:100%;border:none;background-color:#23272C}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.16em;color:var(--amber);margin-bottom:24px;text-transform:uppercase}
+.hero-kicker::before{content:"";width:34px;height:1px;background:var(--amber)}
+.hero h1{font-size:58px;line-height:.98;margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p.lead{font-size:18px;color:#C4C9CE;max-width:520px;margin-bottom:34px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:42px}
+.hero-trust{display:flex;gap:30px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.14);padding-top:24px}
+.hero-trust div{font-size:13.5px;color:#AEB4BA}
+.hero-trust b{display:block;font-family:'Oswald',sans-serif;font-size:15px;color:#fff;letter-spacing:.03em;text-transform:uppercase;margin-bottom:3px}
+.hero-trust b::before{content:"—  ";color:var(--amber)}
+
+/* ===== directions ===== */
+.dir-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.dir-card{background:var(--paper);padding:0;cursor:pointer;transition:.2s;display:flex;flex-direction:column}
+.dir-card:hover{background:var(--white)}
+.dir-card .ph{border:none;border-bottom:1px solid var(--line)}
+.dir-body{padding:22px 24px 26px;flex:1;display:flex;flex-direction:column}
+.dir-body h3{font-size:22px;margin-bottom:8px}
+.dir-body p{color:var(--steel);font-size:14.5px;flex:1}
+.dir-link{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:13px;letter-spacing:.05em;color:var(--amber);margin-top:16px;display:inline-flex;align-items:center;gap:7px}
+.dir-card:hover .dir-link{gap:12px}
+
+/* ===== why ===== */
+.why{background:var(--ink);color:#fff}
+.why .sec-head h2{color:#fff}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12)}
+.why-card{background:var(--ink);padding:30px 26px}
+.why-card .n{font-family:'Oswald',sans-serif;font-size:13px;color:var(--amber);letter-spacing:.14em;margin-bottom:18px}
+.why-card h3{font-size:19px;color:#fff;margin-bottom:10px}
+.why-card p{color:#A9AFB5;font-size:14.5px}
+
+/* ===== stats ===== */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:34px}
+.stat{background:var(--paper);padding:30px 26px;text-align:left}
+.stat b{font-family:'Oswald',sans-serif;font-size:44px;font-weight:700;color:var(--ink);display:block;line-height:1}
+.stat b i{font-style:normal;color:var(--amber);font-size:26px}
+.stat span{color:var(--steel);font-size:14px;display:block;margin-top:8px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+
+/* ===== form panel ===== */
+.formpanel{background:var(--graphite);color:#fff;padding:46px;border-radius:var(--r);position:relative;overflow:hidden}
+.formpanel::before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:40px 40px}
+.formpanel>*{position:relative;z-index:2}
+.formpanel h3{font-size:28px;color:#fff;margin-bottom:10px}
+.formpanel p{color:#B5BAC0;margin-bottom:24px;font-size:15px}
+.field{margin-bottom:14px}
+.field label{display:block;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9AA0A6;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;font-family:'PT Sans',sans-serif;font-size:15px;border-radius:var(--r)}
+.field input::placeholder,.field textarea::placeholder{color:#7A8086}
+.field select{appearance:none}
+.field select option{color:#000}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.file-row{display:flex;align-items:center;gap:12px;border:1px dashed rgba(255,255,255,.3);padding:12px 14px;border-radius:var(--r);color:#9AA0A6;font-size:14px;cursor:pointer}
+.consent{font-size:12.5px;color:#8A9096;margin-top:12px}
+.form-ok{background:rgba(232,101,28,.12);border:1px solid var(--amber);padding:22px;border-radius:var(--r);color:#fff;font-size:15px}
+.form-ok b{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:6px;color:var(--amber)}
+
+/* ===== steps ===== */
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.step{background:var(--paper);padding:24px 16px}
+.step b{font-family:'Oswald',sans-serif;font-size:30px;color:var(--amber);display:block;line-height:1;margin-bottom:12px}
+.step span{font-size:13.5px;color:var(--ink2);line-height:1.4}
+
+/* ===== logos ===== */
+.logos{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.logo-cell{background:var(--paper);aspect-ratio:2/1;display:flex;align-items:center;justify-content:center;color:var(--steel-l);font-family:'Oswald',sans-serif;letter-spacing:.1em;font-size:14px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+.review{background:var(--white);border:1px solid var(--line);padding:26px;border-radius:var(--r)}
+.review p{font-size:15px;margin-bottom:18px}
+.review .who{display:flex;gap:12px;align-items:center}
+.review .who .ph{width:46px;height:46px;flex-shrink:0;border-radius:50%}
+.review .who b{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:.03em}
+.review .who span{font-size:12.5px;color:var(--steel)}
+
+/* ===== catalog ===== */
+.page-head{background:var(--ink);color:#fff;padding:46px 0 40px}
+.crumbs{font-size:13px;color:#9AA0A6;margin-bottom:14px}
+.crumbs a:hover{color:var(--amber)}
+.crumbs span{color:var(--amber)}
+.page-head h1{font-size:42px;color:#fff;margin-bottom:12px}
+.page-head p{color:#B5BAC0;max-width:680px;font-size:16px}
+.cat-layout{display:grid;grid-template-columns:260px 1fr;gap:34px;align-items:start}
+.filters{background:var(--white);border:1px solid var(--line);border-radius:var(--r);position:sticky;top:96px}
+.filters h4{font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.06em;padding:16px 18px;border-bottom:1px solid var(--line)}
+.fgroup{padding:14px 18px;border-bottom:1px solid var(--line)}
+.fgroup:last-child{border-bottom:none}
+.fgroup .ft{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.08em;color:var(--steel);text-transform:uppercase;margin-bottom:10px}
+.fopt{display:flex;align-items:center;gap:9px;font-size:14.5px;padding:5px 0;cursor:pointer}
+.fopt input{accent-color:var(--amber);width:16px;height:16px}
+.catbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:16px;flex-wrap:wrap}
+.catbar .cnt{color:var(--steel);font-size:14px}
+.catbar select{padding:9px 12px;border:1px solid var(--line-2);background:var(--white);border-radius:var(--r);font-family:'PT Sans',sans-serif}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.prod{background:var(--paper);display:flex;flex-direction:column;transition:.2s}
+.prod:hover{background:var(--white)}
+.prod .ph{cursor:pointer;border:none;border-bottom:1px solid var(--line)}
+.prod-b{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.badge{align-self:flex-start;font-family:'Oswald',sans-serif;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:1px;margin-bottom:12px}
+.b-hit{background:var(--amber);color:#fff}
+.b-pop{background:var(--blue);color:#fff}
+.b-obj{background:#3C7A3C;color:#fff}
+.b-nst{background:var(--ink2);color:#fff}
+.prod-b h3{font-size:18px;margin-bottom:8px;cursor:pointer}
+.prod-b h3:hover{color:var(--amber)}
+.prod-sizes{font-size:12.5px;color:var(--steel);margin-bottom:14px}
+.prod-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-family:'Oswald',sans-serif;font-weight:600;font-size:20px}
+.price small{display:block;font-size:11px;color:var(--steel);letter-spacing:.04em;font-weight:400}
+
+/* ===== product page ===== */
+.prodpage{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+.gallery .ph.main{margin-bottom:1px}
+.gallery .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px}
+.gallery .thumbs .ph{aspect-ratio:4/3}
+.pp-info h1{font-size:34px;margin-bottom:6px}
+.pp-art{color:var(--steel);font-size:13px;margin-bottom:18px;letter-spacing:.04em}
+.pp-price{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin-bottom:22px}
+.pp-price .big{font-family:'Oswald',sans-serif;font-weight:700;font-size:34px}
+.pp-price .note{color:var(--steel);font-size:13.5px}
+.opt-row{margin-bottom:18px}
+.opt-row .lbl{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);margin-bottom:9px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line-2);padding:9px 13px;font-size:13.5px;cursor:pointer;border-radius:var(--r);background:var(--white)}
+.chip.on{border-color:var(--amber);background:var(--amber-l);color:var(--amber-d);font-weight:700}
+.ral{display:flex;gap:9px;flex-wrap:wrap}
+.ralc{width:34px;height:34px;border-radius:2px;cursor:pointer;border:2px solid transparent;position:relative}
+.ralc.on{border-color:var(--ink)}
+.ralc.on::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;mix-blend-mode:difference;font-size:13px}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line-2);border-radius:var(--r);width:fit-content}
+.qty button{width:40px;height:42px;background:none;border:none;font-size:20px;cursor:pointer;font-family:'Oswald',sans-serif}
+.qty input{width:54px;height:42px;border:none;border-left:1px solid var(--line);border-right:1px solid var(--line);text-align:center;font-size:16px;font-family:'PT Sans',sans-serif}
+.pp-actions{display:flex;gap:12px;margin:24px 0;flex-wrap:wrap}
+.specs{width:100%;border-collapse:collapse;margin-top:8px}
+.specs td{padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;vertical-align:top}
+.specs td:first-child{color:var(--steel);width:46%}
+.specs td:last-child{font-weight:700}
+.obj-note{background:var(--amber-l);border:1px solid rgba(232,101,28,.4);padding:18px 20px;border-radius:var(--r);margin-top:22px;font-size:14.5px}
+.obj-note b{font-family:'Oswald',sans-serif;text-transform:uppercase;color:var(--amber-d);letter-spacing:.03em}
+.pp-dl{display:flex;gap:18px;margin-top:18px;font-size:14px}
+.pp-dl a{color:var(--amber);display:inline-flex;gap:6px;align-items:center}
+.pp-dl a:hover{text-decoration:underline}
+
+/* ===== cart ===== */
+.cart-layout{display:grid;grid-template-columns:1fr 380px;gap:34px;align-items:start}
+.cart-table{width:100%;border:1px solid var(--line);background:var(--white);border-radius:var(--r)}
+.cart-item{display:grid;grid-template-columns:96px 1fr auto;gap:18px;padding:18px;border-bottom:1px solid var(--line);align-items:center}
+.cart-item:last-child{border-bottom:none}
+.cart-item .ph{aspect-ratio:4/3}
+.ci-name{font-family:'Oswald',sans-serif;font-size:17px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:5px;cursor:pointer}
+.ci-name:hover{color:var(--amber)}
+.ci-meta{font-size:13px;color:var(--steel)}
+.ci-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.ci-price{font-family:'Oswald',sans-serif;font-size:18px;font-weight:600}
+.ci-rm{font-size:12.5px;color:var(--steel);cursor:pointer}
+.ci-rm:hover{color:var(--amber)}
+.cart-side{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:24px;position:sticky;top:96px}
+.cart-side h3{font-size:22px;margin-bottom:18px}
+.cs-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.cs-total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 6px;font-family:'Oswald',sans-serif}
+.cs-total b{font-size:26px}
+.cs-note{font-size:12.5px;color:var(--steel);margin-bottom:18px}
+.cart-empty{text-align:center;padding:70px 20px;background:var(--white);border:1px solid var(--line);border-radius:var(--r)}
+.cart-empty h3{font-size:24px;margin-bottom:10px}
+.cart-empty p{color:var(--steel);margin-bottom:24px}
+
+/* ===== generic content ===== */
+.prose{max-width:760px}
+.prose h2{font-size:28px;margin:34px 0 14px}
+.prose h3{font-size:20px;margin:24px 0 10px}
+.prose p{margin-bottom:14px}
+.prose ul{margin:0 0 16px 20px}
+.prose li{margin-bottom:7px}
+.tiles4{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.tiles3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.tile{background:var(--paper);padding:24px}
+.tile .ph{margin-bottom:16px;border:none}
+.tile h3{font-size:18px;margin-bottom:8px}
+.tile p{color:var(--steel);font-size:14px}
+.faq-item{border:1px solid var(--line);background:var(--white);border-radius:var(--r);margin-bottom:10px;padding:18px 22px}
+.faq-item summary{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:15px;letter-spacing:.02em;cursor:pointer;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::before{content:"+";color:var(--amber);margin-right:10px;font-weight:700}
+.faq-item[open] summary::before{content:"–"}
+.faq-item p{margin-top:12px;color:var(--ink2);font-size:14.5px}
+
+/* ===== contacts ===== */
+.cnt-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:24px}
+.cnt-cell{background:var(--paper);padding:28px}
+.cnt-cell .lbl{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+.cnt-cell .v{font-family:'Oswald',sans-serif;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+.cnt-cell .s{color:var(--steel);font-size:14px;margin-top:6px}
+.reqs{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.reqs td{padding:9px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.reqs td:first-child{color:var(--steel);width:34%}
+
+/* ===== footer ===== */
+footer{background:var(--ink);color:#A9AFB5;padding:56px 0 26px;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;padding-bottom:38px;border-bottom:1px solid rgba(255,255,255,.12)}
+.foot-grid h4{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.1em;color:#fff;text-transform:uppercase;margin-bottom:16px}
+.foot-grid a{display:block;padding:5px 0;font-size:14.5px;color:#A9AFB5}
+.foot-grid a:hover{color:var(--amber)}
+.foot-about p{font-size:14px;margin:14px 0 18px;max-width:320px}
+.foot-msgr{display:flex;gap:10px}
+.foot-msgr a{border:1px solid rgba(255,255,255,.2);padding:7px 13px;border-radius:var(--r);font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.05em}
+.foot-bot{display:flex;justify-content:space-between;padding-top:22px;font-size:13px;flex-wrap:wrap;gap:12px}
+
+/* ===== modal ===== */
+.modal-wrap{position:fixed;inset:0;background:rgba(21,24,27,.6);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-wrap.on{display:flex}
+.modal{background:var(--white);max-width:520px;width:100%;border-radius:var(--r);max-height:90vh;overflow:auto}
+.modal .formpanel{border-radius:0}
+.modal-x{position:absolute;top:14px;right:16px;color:#fff;font-size:26px;cursor:pointer;z-index:5;line-height:1}
+
+@media(max-width:1024px){
+  .hero h1{font-size:46px}.hero-grid{grid-template-columns:1fr}.hero-r{display:none}
+  .hero-l{padding:56px 0}
+  .dir-grid,.why-grid,.prod-grid,.tiles4{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(4,1fr)}
+  .logos{grid-template-columns:repeat(3,1fr)}
+  .reviews{grid-template-columns:1fr}
+  .split,.prodpage,.cat-layout,.cart-layout,.cnt-grid,.foot-grid{grid-template-columns:1fr}
+  .filters{position:static}.cart-side{position:static}
+  nav.main,.hdr-actions .btn{display:none}.burger{display:flex}
+  nav.main.open{display:flex;position:absolute;top:74px;left:0;right:0;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 24px;gap:0}
+  nav.main.open>a,nav.main.open .navitem>a{padding:13px 0;border-bottom:1px solid var(--line)}
+  nav.main.open .dropdown{position:static;display:block;border:none;box-shadow:none;padding:0 0 8px 14px;min-width:0}
+}
+@media(max-width:600px){
+  .dir-grid,.why-grid,.prod-grid,.tiles4,.tiles3,.stats,.logos,.reviews{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .row2{grid-template-columns:1fr}
+  .hero h1{font-size:38px}.sec-head h2{font-size:30px}
+  .topbar .tb-l{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <div class="tb-l">
+      <span><b>Производство:</b> г. Балаково</span>
+      <span><b>Офис:</b> г. Москва</span>
+      <span class="amber">Отгрузка по всей России</span>
+    </div>
+    <div class="tb-r">
+      <a href="tel:+70000000000"><b>+7 (000) 000-00-00</b></a>
+      <a href="#">WhatsApp</a>
+      <a href="#">Telegram</a>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="container hdr">
+    <a class="logo" onclick="go('home')">
+      <span class="logo-mark"></span>
+      <span class="logo-txt"><b>СТАЛЬПРОМ</b><span>Завод металлоконструкций</span></span>
+    </a>
+    <nav class="main" id="nav">
+      <div class="navitem">
+        <a onclick="go('catalog')">Каталог</a>
+        <div class="dropdown" id="navdrop"></div>
+      </div>
+      <a onclick="go('proizvodstvo')">Производство</a>
+      <a onclick="go('zastrojshchikam')">Застройщикам</a>
+      <a onclick="go('projects')">Проекты</a>
+      <a onclick="go('about')">О компании</a>
+      <a onclick="go('contacts')">Контакты</a>
+    </nav>
+    <div class="hdr-actions">
+      <button class="btn btn-primary btn-sm" onclick="openModal()">Расчёт по ТЗ</button>
+      <div class="cart-btn" onclick="go('cart')">
+        Корзина <span class="cart-count" id="cartCount">0</span>
+      </div>
+    </div>
+    <div class="burger" onclick="document.getElementById('nav').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a class="logo" onclick="go('home')" style="margin-bottom:4px">
+          <span class="logo-mark"></span>
+          <span class="logo-txt"><b style="color:#fff">СТАЛЬПРОМ</b><span>Завод металлоконструкций</span></span>
+        </a>
+        <p>Производство полного цикла в Балаково: проектирование, лазерная резка, гибка, сварка, порошковая окраска и собственный цех деревообработки.</p>
+        <div class="foot-msgr">
+          <a href="#">WhatsApp</a><a href="#">Telegram</a><a href="#">MAX</a>
+        </div>
+      </div>
+      <div>
+        <h4>Продукция</h4>
+        <a onclick="go('dir','korziny')">Корзины для кондиционеров</a>
+        <a onclick="go('dir','maf')">МАФ и благоустройство</a>
+        <a onclick="go('dir','yaschiki')">Почтовые ящики</a>
+        <a onclick="go('dir','metall')">Металлоизделия / нестандарт</a>
+        <a onclick="go('dir','derevo')">Металл + дерево</a>
+      </div>
+      <div>
+        <h4>Клиентам</h4>
+        <a onclick="go('zastrojshchikam')">Застройщикам</a>
+        <a onclick="openModal()">Расчёт по ТЗ</a>
+        <a onclick="go('proizvodstvo')">Услуги резки и гибки</a>
+        <a href="#">Доставка и оплата</a>
+        <a href="#">Гарантия</a>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <a href="tel:+70000000000">+7 (000) 000-00-00</a>
+        <a href="mailto:info@stalprom.ru">info@stalprom.ru</a>
+        <a onclick="go('contacts')">Балаково · Москва</a>
+        <a onclick="go('about')">О компании</a>
+        <a onclick="go('contacts')">Реквизиты</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 СТАЛЬПРОМ. Завод металлоконструкций. Все права защищены.</span>
+      <span>Информация на сайте не является публичной офертой · Политика конфиденциальности</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-wrap" id="modal">
+  <div class="modal" style="position:relative">
+    <span class="modal-x" onclick="closeModal()">×</span>
+    <div class="formpanel" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ============ DATA ============ */
+const DIRS = [
+  {id:'korziny', name:'Корзины для кондиционеров', short:'Защита и декор наружных блоков сплит-систем под вентфасад и штукатурку.',
+   lead:'Защитно-декоративные короба для наружных блоков сплит-систем. Скрываем блок на фасаде, защищаем от осадков, наледи и вандализма. Изготовление под вентфасад и штукатурку, любой цвет RAL, серия в едином стиле для всего объекта.'},
+  {id:'maf', name:'МАФ и благоустройство', short:'Скамьи, урны, ограждения, навесы, велопарковки, вазоны для дворов и территорий.',
+   lead:'Малые архитектурные формы для благоустройства дворов ЖК и общественных территорий. Скамьи, урны, ограждения, велопарковки, вазоны — в едином стиле под проект благоустройства.'},
+  {id:'yaschiki', name:'Почтовые ящики', short:'Секционные для подъездов, уличные и антивандальные.',
+   lead:'Почтовые ящики для подъездов и частных домов: секционные блоки, уличные и антивандальные модели. Прочная сталь, порошковая окраска, замки.'},
+  {id:'metall', name:'Металлоизделия / нестандарт', short:'Фасадные кассеты, козырьки, лестницы, ограждения по чертежу.',
+   lead:'Металлоизделия по чертежам заказчика: фасадные кассеты, козырьки, лестницы, ограждения и нестандартные конструкции. Конструкторский отдел доработает чертёж под производство.'},
+  {id:'derevo', name:'Металл + дерево', short:'Комбинированные изделия из нашего цеха деревообработки.',
+   lead:'Комбинированные изделия металл + дерево из собственного цеха деревообработки: скамьи, перголы, кашпо и элементы благоустройства с деревянными накладками.'}
+];
+
+const RALS = [
+  {code:'RAL 7016', hex:'#383E42'}, {code:'RAL 9005', hex:'#0A0A0C'},
+  {code:'RAL 8017', hex:'#45322E'}, {code:'RAL 9016', hex:'#F1F1F1'},
+  {code:'RAL 3005', hex:'#5E2129'}, {code:'RAL 6005', hex:'#114232'}
+];
+const STD_SIZES = ['900×600×550','1000×700×550','1200×900×610','1300×1050×650'];
+
+const PRODUCTS = [
+  {id:'kdnb-p', dir:'korziny', name:'Фасадная корзина КДНБ-П', price:8900, sizes:STD_SIZES, badge:'', use:'Вентфасад / штукатурка',
+   specs:{'Материал':'Сталь оцинк. 0,7 мм','Покрытие':'Порошковая окраска RAL','Тип':'Сборная','Перфорация':'Да, передняя панель','Крепёж':'В комплекте'}},
+  {id:'litebox-1', dir:'korziny', name:'Корзина LiteBox без утепления', price:7860, sizes:['900×600×550','1000×700×550'], badge:'hit', use:'Штукатурный фасад',
+   specs:{'Материал':'Сталь 0,7 мм','Покрытие':'Порошковая окраска RAL','Тип':'Сборная, облегчённая','Перфорация':'Жалюзи','Крепёж':'В комплекте'}},
+  {id:'litebox-vf', dir:'korziny', name:'Корзина LiteBox для вентфасада', price:9350, sizes:['900×600×550','1000×700×550'], badge:'hit', use:'Вентилируемый фасад',
+   specs:{'Материал':'Сталь 0,7 мм','Покрытие':'Порошковая окраска RAL','Тип':'Сборная','Перфорация':'Жалюзи','Крепёж':'Усиленный, в комплекте'}},
+  {id:'kdnb-dekor', dir:'korziny', name:'Декоративная корзина КДНБ-Декор', price:11300, sizes:STD_SIZES, badge:'', use:'Под колористику фасада',
+   specs:{'Материал':'Сталь оцинк. 0,8 мм','Покрытие':'Порошковая окраска RAL','Тип':'Сборная','Перфорация':'Декоративная перфорация','Крепёж':'В комплекте'}},
+  {id:'ekran-k', dir:'korziny', name:'Экран для кондиционера', price:6500, sizes:['600×600','700×700','900×600'], badge:'', use:'Декоративная защита блока',
+   specs:{'Материал':'Сталь / алюминий','Покрытие':'Порошковая окраска RAL','Тип':'Накладной','Перфорация':'Да','Крепёж':'В комплекте'}},
+  {id:'kronstein', dir:'korziny', name:'Кронштейн усиленный для блока', price:1200, sizes:['до 60 кг','до 120 кг'], badge:'', use:'Монтаж наружного блока',
+   specs:{'Материал':'Сталь, оцинковка','Покрытие':'Грунт / окраска','Нагрузка':'до 120 кг','Комплект':'Пара + крепёж','Регулировка':'Нет'}},
+
+  {id:'skamya-skver', dir:'maf', name:'Скамья парковая «Сквер»', price:14500, sizes:['1,5 м','2,0 м'], badge:'obj', use:'Двор ЖК, парк',
+   specs:{'Каркас':'Сталь, профильная труба','Покрытие':'Порошковая окраска RAL','Сиденье':'Доска лиственница','Монтаж':'Анкерный / переносной','Серия':'Под объект'}},
+  {id:'urna', dir:'maf', name:'Урна уличная металлическая', price:4900, sizes:['20 л','40 л'], badge:'', use:'Благоустройство территории',
+   specs:{'Материал':'Сталь','Покрытие':'Порошковая окраска RAL','Тип':'С внутренним вкладышем','Монтаж':'Напольная / на стойке','Серия':'Под объект'}},
+  {id:'veloparkovka', dir:'maf', name:'Велопарковка на 5 мест', price:9800, sizes:['5 мест','7 мест'], badge:'', use:'Двор, общественное пространство',
+   specs:{'Материал':'Сталь, труба','Покрытие':'Порошковая окраска RAL','Тип':'Напольная','Монтаж':'Анкерный','Серия':'Под объект'}},
+  {id:'ograzhdenie-gaz', dir:'maf', name:'Ограждение газонное, секция', price:1950, sizes:['секция 2,0 м'], badge:'', use:'Газоны, дорожки',
+   specs:{'Материал':'Сталь, пруток','Покрытие':'Порошковая окраска RAL','Высота':'400–600 мм','Монтаж':'На столбы','Серия':'Под объект'}},
+
+  {id:'pochta-4', dir:'yaschiki', name:'Почтовый ящик секционный, 4 секции', price:3200, sizes:['4 секции','6 секций'], badge:'hit', use:'Подъезд, частный дом',
+   specs:{'Материал':'Сталь 0,8 мм','Покрытие':'Порошковая окраска RAL','Замки':'Индивидуальные','Монтаж':'Настенный','Антивандальность':'Базовая'}},
+  {id:'pochta-podezd', dir:'yaschiki', name:'Почтовый блок для подъезда, 8 секций', price:5900, sizes:['8 секций','12 секций'], badge:'', use:'Подъезды МКД',
+   specs:{'Материал':'Сталь 0,8–1,0 мм','Покрытие':'Порошковая окраска RAL','Замки':'Индивидуальные','Монтаж':'Настенный','Антивандальность':'Усиленная'}},
+  {id:'pochta-vandal', dir:'yaschiki', name:'Уличный антивандальный ящик', price:2400, sizes:['1 секция'], badge:'nst', use:'Калитка, фасад',
+   specs:{'Материал':'Сталь 1,0 мм','Покрытие':'Порошковая окраска RAL','Замок':'Усиленный','Монтаж':'Настенный / на столб','Антивандальность':'Высокая'}},
+
+  {id:'kasseta', dir:'metall', name:'Фасадная кассета', price:1100, sizes:['по чертежу'], badge:'', use:'Навесной фасад',
+   specs:{'Материал':'Сталь / алюминий','Покрытие':'Порошковая окраска RAL','Тип':'Закрытая / открытая','Размеры':'По чертежу','Серия':'Под объект'}},
+  {id:'kozyrek', dir:'metall', name:'Козырёк над входом', price:12000, sizes:['по проёму'], badge:'', use:'Входная группа',
+   specs:{'Каркас':'Сталь','Покрытие':'Порошковая окраска RAL','Заполнение':'Поликарбонат / металл','Монтаж':'На стену','Серия':'Под объект'}},
+  {id:'lestnica', dir:'metall', name:'Лестница металлическая, марш', price:28000, sizes:['по проекту'], badge:'nst', use:'Внутренняя / наружная',
+   specs:{'Материал':'Сталь','Покрытие':'Грунт / окраска','Ступени':'Металл / дерево','Изготовление':'По чертежу','Монтаж':'Опционально'}},
+  {id:'ograzhdenie-lest', dir:'metall', name:'Ограждение лестничное', price:3500, sizes:['секция, по чертежу'], badge:'', use:'Лестницы, террасы',
+   specs:{'Материал':'Сталь / нержавейка','Покрытие':'Окраска / полировка','Заполнение':'Прутки / стекло','Изготовление':'По чертежу','Монтаж':'Опционально'}},
+
+  {id:'skamya-md', dir:'derevo', name:'Скамья металл + дерево', price:16900, sizes:['1,8 м','2,2 м'], badge:'obj', use:'Двор ЖК, набережная',
+   specs:{'Каркас':'Сталь, порошковая окраска','Дерево':'Лиственница, цех ДО','Покрытие дерева':'Масло / лак','Монтаж':'Анкерный','Серия':'Под объект'}},
+  {id:'pergola', dir:'derevo', name:'Пергола-лавка с навесом', price:39000, sizes:['по проекту'], badge:'nst', use:'Зона отдыха',
+   specs:{'Каркас':'Сталь','Дерево':'Брус, цех ДО','Покрытие':'Окраска + масло','Изготовление':'По чертежу','Серия':'Под объект'}},
+  {id:'vazon', dir:'derevo', name:'Вазон/кашпо с деревом', price:7500, sizes:['600×600','800×400'], badge:'', use:'Озеленение территории',
+   specs:{'Каркас':'Сталь','Облицовка':'Доска, цех ДО','Покрытие':'Окраска + масло','Монтаж':'Напольный','Серия':'Под объект'}}
+];
+
+const BADGE = {hit:['b-hit','Хит'], pop:['b-pop','Популярное'], obj:['b-obj','Под объект'], nst:['b-nst','Нестандарт']};
+const RUB = n => n.toLocaleString('ru-RU')+' ₽';
+
+/* ============ STATE ============ */
+let CART = [];
+let ppState = {};
+
+/* ============ HELPERS ============ */
+function ph(label, ratio='r-43'){return `<div class="ph ${ratio}"><span class="ph-tag">ФОТО</span><span class="ph-label">${label}</span></div>`;}
+function dirName(id){return (DIRS.find(d=>d.id===id)||{}).name||'';}
+function prodById(id){return PRODUCTS.find(p=>p.id===id);}
+function badgeHtml(b){if(!b||!BADGE[b])return '';return `<span class="badge ${BADGE[b][0]}">${BADGE[b][1]}</span>`;}
+function updateCartCount(){document.getElementById('cartCount').textContent = CART.reduce((s,i)=>s+i.qty,0);}
+
+/* build catalog dropdown */
+document.getElementById('navdrop').innerHTML = DIRS.map(d=>
+  `<a onclick="go('dir','${d.id}')">${d.name}<small>${d.short}</small></a>`).join('');
+
+/* ============ ROUTER ============ */
+function go(view, arg){
+  window.scrollTo(0,0);
+  document.getElementById('nav').classList.remove('open');
+  const app = document.getElementById('app');
+  const map = {home:viewHome, catalog:viewCatalog, dir:()=>viewDir(arg), product:()=>viewProduct(arg),
+    cart:viewCart, zastrojshchikam:viewZastr, proizvodstvo:viewProiz, projects:viewProjects, about:viewAbout, contacts:viewContacts};
+  app.innerHTML = (map[view]||viewHome)();
+  document.querySelectorAll('nav.main>a').forEach(a=>a.classList.remove('active'));
+}
+
+/* ============ VIEWS ============ */
+function viewHome(){
+  return `
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-l">
+          <span class="hero-kicker">Завод металлоконструкций · Балаково</span>
+          <h1>Металлоизделия для застройщиков <em>от производителя</em></h1>
+          <p class="lead">Корзины для кондиционеров, МАФы, почтовые ящики и нестандарт. Полный цикл — от чертежа до отгрузки. Своё производство и собственный цех деревообработки.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" onclick="openModal()">Получить расчёт по ТЗ</button>
+            <button class="btn btn-light" onclick="go('catalog')">Открыть каталог</button>
+          </div>
+          <div class="hero-trust">
+            <div><b>Своё производство</b>без посредников</div>
+            <div><b>Отгрузка по РФ</b>офис в Москве</div>
+            <div><b>Расчёт за 1 день</b>по вашему ТЗ</div>
+            <div><b>44-ФЗ / тендеры</b>работаем с документами</div>
+          </div>
+        </div>
+        <div class="hero-r">${ph('Изделие на фасаде объекта','r-43')}</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-head">
+        <div><span class="sec-num">01 / Направления</span><h2>Что мы производим</h2></div>
+        <button class="btn btn-sm" onclick="go('catalog')">Весь каталог →</button>
+      </div>
+      <div class="dir-grid">
+        ${DIRS.map(d=>`
+          <div class="dir-card" onclick="go('dir','${d.id}')">
+            ${ph(d.name,'r-43')}
+            <div class="dir-body">
+              <h3>${d.name}</h3>
+              <p>${d.short}</p>
+              <span class="dir-link">Смотреть →</span>
+            </div>
+          </div>`).join('')}
+        <div class="dir-card" onclick="openModal()" style="justify-content:center;align-items:center;text-align:center;padding:30px">
+          <div>
+            <h3 style="color:var(--amber);font-size:24px;margin-bottom:10px">Нестандарт по чертежу</h3>
+            <p style="color:var(--steel);margin-bottom:18px">Изготовим изделие по вашему ТЗ. КБ доработает чертёж.</p>
+            <span class="btn btn-primary btn-sm">Прислать ТЗ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="container">
+      <div class="sec-head"><div><span class="sec-num">02 / Преимущества</span><h2>Почему застройщику выгодно работать напрямую с заводом</h2></div></div>
+      <div class="why-grid">
+        <div class="why-card"><div class="n">01</div><h3>Цена без посредников</h3><p>Вы платите за изделие, а не за наценку перекупа. Мы производители.</p></div>
+        <div class="why-card"><div class="n">02</div><h3>Свой металл и цех дерева</h3><p>Не зависим от подрядчиков — держим сроки и качество на одной площадке.</p></div>
+        <div class="why-card"><div class="n">03</div><h3>Объёмы под объект</h3><p>Серийное производство одного типоразмера в едином RAL на весь дом или квартал.</p></div>
+        <div class="why-card"><div class="n">04</div><h3>Документы для стройки</h3><p>Паспорта изделий, сертификаты, закрывающие. Работаем по 44-ФЗ / 223-ФЗ.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-head"><div><span class="sec-num">03 / Производство</span><h2>Производство в Балаково</h2></div>
+        <button class="btn btn-sm" onclick="go('proizvodstvo')">Смотреть производство →</button></div>
+      <div class="split">
+        ${ph('Цех · линия порошковой окраски','r-43')}
+        <div>
+          <p style="font-size:17px;margin-bottom:20px">Полный цикл на одной площадке — без подрядчиков. Лазерная резка, гибка, сварка, порошковая окраска и собственный цех деревообработки.</p>
+          <div class="stats">
+            <div class="stat"><b>3 200<i> м²</i></b><span>площадь цехов</span></div>
+            <div class="stat"><b>6<i> мм</i></b><span>толщина реза, лазер</span></div>
+            <div class="stat"><b>3<i> м</i></b><span>длина гибки</span></div>
+            <div class="stat"><b>15<i> лет</i></b><span>на рынке металлоизделий</span></div>
+          </div>
+          <p style="font-size:12.5px;color:var(--steel);margin-top:12px">Цифры — пример, заменим на ваши реальные данные.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--paper2)">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="sec-num">04 / Застройщикам</span>
+          <h2 style="font-size:36px;margin-bottom:16px">Поставки для жилых и коммерческих объектов</h2>
+          <p style="font-size:17px;margin-bottom:18px">Рассчитаем объём по проекту фасада, изготовим серию в едином цвете RAL и отгрузим партиями под график стройки.</p>
+          <ul class="prose" style="margin-left:18px">
+            <li>Серия одного типоразмера на весь объект</li>
+            <li>Фиксированная цена на партию</li>
+            <li>Документы для приёмки и тендеров</li>
+          </ul>
+          <button class="btn btn-primary" style="margin-top:14px" onclick="go('zastrojshchikam')">Подробнее для застройщиков →</button>
+        </div>
+        ${quickFormPanel('Рассчитать за 1 день','Прикрепите проект — конструкторский отдел доделает чертёж и пришлёт расчёт.')}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-head"><div><span class="sec-num">05 / Объекты</span><h2>Наши работы</h2></div>
+        <button class="btn btn-sm" onclick="go('projects')">Все проекты →</button></div>
+      <div class="tiles3">
+        ${['ЖК «Волга-Сити», Саратов — корзины, 240 шт','Благоустройство двора, Москва — МАФы','ЖК «Премьер», Балаково — почтовые блоки'].map(t=>`
+          <div class="tile" style="padding:0">${ph(t,'r-43')}<div style="padding:18px 20px"><h3 style="font-size:16px;margin:0">${t}</h3></div></div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--ink);color:#fff">
+    <div class="container">
+      <div class="sec-head"><div><span class="sec-num">06 / Процесс</span><h2 style="color:#fff">Как проходит заказ</h2></div></div>
+      <div class="steps">
+        ${[['1','Заявка и ТЗ'],['2','Расчёт и чертёж за 1 день'],['3','Договор и спецификация'],['4','Производство'],['5','Контроль и покраска'],['6','Отгрузка по РФ'],['7','Монтаж (опц.)']].map(s=>`
+          <div class="step"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-head"><div><span class="sec-num">07 / Доверие</span><h2>Нам доверяют застройщики</h2></div></div>
+      <div class="logos">${['ГК «Волга»','СтройИнвест','ДомСтрой','Гранд','Премьер'].map(l=>`<div class="logo-cell">${l}</div>`).join('')}</div>
+      <div class="reviews">
+        ${[['Заказывали корзины на весь фасад ЖК. Один RAL, ровные сроки, документы для приёмки — без вопросов.','А. Петров','Нач. снабжения, ГК «Волга»'],
+           ['Сделали нестандартные козырьки по нашему чертежу. КБ помог доработать узлы.','И. Соколова','ГИП, СтройИнвест'],
+           ['Берём МАФы под благоустройство дворов второй год. Качество стабильное.','Д. Кузнецов','Подрядчик, ДомСтрой']].map(r=>`
+          <div class="review"><p>«${r[0]}»</p><div class="who">${ph('','r-11')}<div><b>${r[1]}</b><span>${r[2]}</span></div></div></div>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+function quickFormPanel(title, sub){
+  return `<div class="formpanel">
+    <h3>${title}</h3><p>${sub}</p>
+    <div id="qf">
+      <div class="field"><label>Имя</label><input placeholder="Как к вам обращаться"></div>
+      <div class="row2">
+        <div class="field"><label>Телефон</label><input placeholder="+7 (___) ___-__-__"></div>
+        <div class="field"><label>Город отгрузки</label><input placeholder="Город"></div>
+      </div>
+      <div class="field"><label>Тип объекта</label>
+        <select><option>Жилой комплекс</option><option>Коммерция</option><option>Благоустройство</option><option>Другое</option></select>
+      </div>
+      <div class="field"><label>ТЗ / чертёж</label><div class="file-row">📎 Прикрепить файл (опционально)</div></div>
+      <button class="btn btn-primary btn-block" onclick="submitForm('qf')">Рассчитать за 1 день</button>
+      <p class="consent">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.</p>
+    </div>
+  </div>`;
+}
+
+function submitForm(id){
+  const box = document.getElementById(id);
+  box.innerHTML = `<div class="form-ok"><b>Заявка отправлена</b>Спасибо! Менеджер пришлёт расчёт и сроки в течение рабочего дня. (Демо-форма — без реальной отправки.)</div>`;
+}
+
+/* ---- catalog ---- */
+function viewCatalog(){
+  return pageHead('Каталог продукции','Полный каталог металлоизделий собственного производства. Соберите нужные позиции в корзину — рассчитаем стоимость и сроки на весь объём.',[['home','Главная'],['','Каталог']])
+  + `<section><div class="container"><div class="cat-layout">
+      ${filtersPanel()}
+      <div>
+        <div class="catbar"><span class="cnt">${PRODUCTS.length} изделий</span>
+          <select><option>Сортировка: по умолчанию</option><option>Цена ↑</option><option>Цена ↓</option><option>По названию</option></select></div>
+        <div class="prod-grid">${PRODUCTS.map(prodCard).join('')}</div>
+      </div></div></div></section>`;
+}
+function viewDir(id){
+  const d = DIRS.find(x=>x.id===id)||DIRS[0];
+  const list = PRODUCTS.filter(p=>p.dir===id);
+  return pageHead(d.name, d.lead, [['home','Главная'],['catalog','Каталог'],['',d.name]])
+  + `<section><div class="container"><div class="cat-layout">
+      ${filtersPanel(id)}
+      <div>
+        <div class="catbar"><span class="cnt">${list.length} изделий в направлении</span>
+          <select><option>Сортировка: по умолчанию</option><option>Цена ↑</option><option>Цена ↓</option></select></div>
+        <div class="prod-grid">${list.map(prodCard).join('')}</div>
+      </div></div>
+      ${id==='korziny'?korzinySeo():''}
+    </div></section>`;
+}
+function filtersPanel(active){
+  return `<div class="filters">
+    <h4>Фильтр</h4>
+    <div class="fgroup"><div class="ft">Направление</div>
+      ${DIRS.map(d=>`<label class="fopt"><input type="checkbox" ${d.id===active?'checked':''} onclick="go('dir','${d.id}')">${d.name}</label>`).join('')}</div>
+    <div class="fgroup"><div class="ft">Типоразмер</div>
+      ${STD_SIZES.map(s=>`<label class="fopt"><input type="checkbox">${s}</label>`).join('')}<label class="fopt"><input type="checkbox">Нестандарт</label></div>
+    <div class="fgroup"><div class="ft">Материал</div>
+      ${['Сталь','Алюминий','Металл + дерево'].map(s=>`<label class="fopt"><input type="checkbox">${s}</label>`).join('')}</div>
+    <div class="fgroup"><div class="ft">Назначение</div>
+      ${['Вентфасад','Штукатурка','Благоустройство','Подъезд'].map(s=>`<label class="fopt"><input type="checkbox">${s}</label>`).join('')}</div>
+  </div>`;
+}
+function prodCard(p){
+  return `<div class="prod">
+    <div onclick="go('product','${p.id}')">${ph(p.name,'r-43')}</div>
+    <div class="prod-b">
+      ${badgeHtml(p.badge)||'<span style="height:0"></span>'}
+      <h3 onclick="go('product','${p.id}')">${p.name}</h3>
+      <div class="prod-sizes">${p.sizes.slice(0,2).join(' · ')}${p.sizes.length>2?' · …':''}</div>
+      <div class="prod-foot">
+        <div class="price">от ${RUB(p.price)}<small>цена за шт</small></div>
+        <button class="btn btn-primary btn-sm" onclick="quickAdd('${p.id}')">В корзину</button>
+      </div>
+    </div></div>`;
+}
+function korzinySeo(){
+  return `<div class="prose" style="max-width:none;margin-top:48px;padding-top:34px;border-top:1px solid var(--line)">
+    <h2>Корзины для кондиционеров: функции и выбор</h2>
+    <p>Защитно-декоративные короба выполняют три задачи: скрывают наружный блок и приводят фасад к единому виду, защищают блок от осадков, наледи и ветра, а на первых этажах — от вандализма и краж.</p>
+    <h3>Конструкция</h3>
+    <p>Бывают монолитные (цельносварные — максимально жёсткие) и сборные (со съёмными панелями — проще обслуживать и менять блок). Для объектов чаще берут сборные в едином RAL.</p>
+    <h3>На что смотреть при выборе</h3>
+    <ul><li>Материал: листовая сталь или алюминий с антикоррозийной обработкой</li>
+    <li>Типоразмер под блок: стандарты 900×600×550 … 1300×1050×650, либо нестандарт</li>
+    <li>Продув: перфорация или жалюзи, чтобы не нарушать работу сплит-системы</li>
+    <li>Цвет: порошковая окраска RAL под колористику фасада</li></ul>
+    <p style="font-size:12.5px;color:var(--steel)">Текст-пример для SEO — перепишем под ваши формулировки и ключевые запросы.</p>
+  </div>`;
+}
+
+/* ---- product ---- */
+function viewProduct(id){
+  const p = prodById(id); if(!p) return viewCatalog();
+  ppState = {id:p.id, size:p.sizes[0], ral:RALS[0].code, qty:1};
+  return pageHead('', '', [['home','Главная'],['catalog','Каталог'],['dir:'+p.dir,dirName(p.dir)],['',p.name]], true)
+  + `<section style="padding-top:40px"><div class="container">
+    <div class="prodpage">
+      <div class="gallery">
+        ${ph(p.name,'r-43').replace('class="ph','class="ph main')}
+        <div class="thumbs">${ph('Деталь','r-43')}${ph('На фасаде','r-43')}${ph('Чертёж','r-43')}</div>
+      </div>
+      <div class="pp-info" id="ppInfo">${productInfo(p)}</div>
+    </div>
+    ${specsAndCross(p)}
+  </div></section>`;
+}
+function productInfo(p){
+  return `
+    <h1>${p.name}</h1>
+    <div class="pp-art">Назначение: ${p.use} · Артикул: ${p.id.toUpperCase()}</div>
+    <div class="pp-price"><span class="big" id="ppPrice">от ${RUB(p.price)}</span><span class="note">за шт · цена партии — по запросу</span></div>
+    <div class="opt-row"><div class="lbl">Типоразмер</div><div class="chips" id="ppSizes">
+      ${p.sizes.map((s,i)=>`<span class="chip ${i===0?'on':''}" onclick="setSize('${s}',this)">${s}</span>`).join('')}</div></div>
+    <div class="opt-row"><div class="lbl">Цвет (RAL)</div><div class="ral" id="ppRal">
+      ${RALS.map((r,i)=>`<span class="ralc ${i===0?'on':''}" style="background:${r.hex}" title="${r.code}" onclick="setRal('${r.code}',this)"></span>`).join('')}</div></div>
+    <div class="opt-row"><div class="lbl">Количество</div>
+      <div class="qty"><button onclick="ppQty(-1)">−</button><input id="ppQty" value="1" readonly><button onclick="ppQty(1)">+</button></div></div>
+    <div class="pp-actions">
+      <button class="btn btn-primary" onclick="addCurrent()">В корзину</button>
+      <button class="btn" onclick="openModal()">Запросить расчёт партии</button>
+    </div>
+    <div class="obj-note"><b>Под объект:</b> нужна партия для ЖК? Изготовим серию в одном цвете RAL по графику стройки — <a onclick="openModal()" style="color:var(--amber-d);text-decoration:underline;cursor:pointer">рассчитать</a>.</div>
+    <div class="pp-dl"><a href="#">↓ Паспорт изделия (PDF)</a><a href="#">↓ Чертёж</a></div>`;
+}
+function specsAndCross(p){
+  const cross = PRODUCTS.filter(x=>x.dir===p.dir && x.id!==p.id).slice(0,3);
+  return `<div style="margin-top:52px;display:grid;grid-template-columns:1fr 1fr;gap:48px" class="split">
+    <div><h2 style="font-size:24px;margin-bottom:6px">Характеристики</h2>
+      <table class="specs">${Object.entries(p.specs).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}
+      <tr><td>Доступные типоразмеры</td><td>${p.sizes.join(', ')}</td></tr></table></div>
+    <div><h2 style="font-size:24px;margin-bottom:18px">С этим заказывают</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)">
+      ${cross.map(c=>`<div class="prod" style="background:var(--paper)"><div onclick="go('product','${c.id}')">${ph(c.name,'r-43')}</div>
+        <div class="prod-b"><h3 style="font-size:14px" onclick="go('product','${c.id}')">${c.name}</h3>
+        <div class="price" style="font-size:16px;margin-top:auto">от ${RUB(c.price)}</div></div></div>`).join('')}</div>
+    </div></div>`;
+}
+function setSize(s,el){ppState.size=s;document.querySelectorAll('#ppSizes .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');}
+function setRal(r,el){ppState.ral=r;document.querySelectorAll('#ppRal .ralc').forEach(c=>c.classList.remove('on'));el.classList.add('on');}
+function ppQty(d){ppState.qty=Math.max(1,ppState.qty+d);document.getElementById('ppQty').value=ppState.qty;}
+function addCurrent(){addToCart(ppState.id,ppState.size,ppState.ral,ppState.qty);toast('Добавлено в корзину');}
+
+/* ---- cart ---- */
+function quickAdd(id){const p=prodById(id);addToCart(id,p.sizes[0],RALS[0].code,1);toast('Добавлено в корзину');}
+function addToCart(id,size,ral,qty){
+  const ex = CART.find(i=>i.id===id&&i.size===size&&i.ral===ral);
+  if(ex) ex.qty+=qty; else CART.push({id,size,ral,qty});
+  updateCartCount();
+}
+function changeQty(idx,d){CART[idx].qty=Math.max(1,CART[idx].qty+d);go('cart');}
+function removeItem(idx){CART.splice(idx,1);updateCartCount();go('cart');}
+function cartTotal(){return CART.reduce((s,i)=>s+prodById(i.id).price*i.qty,0);}
+
+function viewCart(){
+  if(CART.length===0){
+    return pageHead('Корзина-заявка','Соберите нужные позиции — мы рассчитаем стоимость и сроки на весь объём.',[['home','Главная'],['','Корзина']])
+    +`<section><div class="container"><div class="cart-empty">
+        <h3>Корзина пуста</h3>
+        <p>Соберите нужные позиции из каталога — рассчитаем стоимость и сроки на весь объём.</p>
+        <button class="btn btn-primary" onclick="go('catalog')">Перейти в каталог</button>
+      </div></div></section>`;
+  }
+  return pageHead('Корзина-заявка','Проверьте позиции и отправьте спецификацию на расчёт. Это не оплата — менеджер пришлёт точную цену и сроки.',[['home','Главная'],['','Корзина']])
+  +`<section><div class="container"><div class="cart-layout">
+    <div class="cart-table">
+      ${CART.map((it,idx)=>{const p=prodById(it.id);return `
+        <div class="cart-item">
+          <div onclick="go('product','${p.id}')">${ph(p.name,'r-43')}</div>
+          <div>
+            <div class="ci-name" onclick="go('product','${p.id}')">${p.name}</div>
+            <div class="ci-meta">Типоразмер: ${it.size} · Цвет: ${it.ral}</div>
+            <div class="qty" style="margin-top:10px"><button onclick="changeQty(${idx},-1)">−</button><input value="${it.qty}" readonly><button onclick="changeQty(${idx},1)">+</button></div>
+          </div>
+          <div class="ci-right">
+            <div class="ci-price">от ${RUB(p.price*it.qty)}</div>
+            <div class="ci-rm" onclick="removeItem(${idx})">✕ удалить</div>
+          </div>
+        </div>`;}).join('')}
+    </div>
+    <div class="cart-side" id="cartSide">
+      <h3>Итог по заявке</h3>
+      <div class="cs-row"><span>Позиций</span><span>${CART.length}</span></div>
+      <div class="cs-row"><span>Всего изделий</span><span>${CART.reduce((s,i)=>s+i.qty,0)} шт</span></div>
+      <div class="cs-total"><span>Ориентир</span><b>от ${RUB(cartTotal())}</b></div>
+      <p class="cs-note">Итог ориентировочный. Точную цену с учётом партии, цвета и доставки пришлёт менеджер.</p>
+      <button class="btn btn-primary btn-block" onclick="showOrderForm()">Оформить заявку</button>
+      <button class="btn btn-block" style="margin-top:10px" onclick="exportSpec()">↓ Выгрузить спецификацию (CSV)</button>
+    </div>
+  </div></div></section>`;
+}
+function showOrderForm(){
+  document.getElementById('cartSide').innerHTML = `
+    <h3>Заявка на расчёт</h3>
+    <div id="of">
+      <div class="field" style="margin-bottom:12px"><label style="color:var(--steel)">Компания</label><input style="background:var(--paper);border-color:var(--line-2);color:var(--ink)" placeholder="Название организации"></div>
+      <div class="field" style="margin-bottom:12px"><label style="color:var(--steel)">Контактное лицо</label><input style="background:var(--paper);border-color:var(--line-2);color:var(--ink)" placeholder="ФИО"></div>
+      <div class="field" style="margin-bottom:12px"><label style="color:var(--steel)">Телефон</label><input style="background:var(--paper);border-color:var(--line-2);color:var(--ink)" placeholder="+7"></div>
+      <div class="field" style="margin-bottom:12px"><label style="color:var(--steel)">E-mail</label><input style="background:var(--paper);border-color:var(--line-2);color:var(--ink)" placeholder="email@company.ru"></div>
+      <div class="field" style="margin-bottom:12px"><label style="color:var(--steel)">Город / объект</label><input style="background:var(--paper);border-color:var(--line-2);color:var(--ink)" placeholder="Город, объект"></div>
+      <div class="field" style="margin-bottom:12px"><label style="color:var(--steel)">ТЗ / чертёж</label><div class="file-row" style="border-color:var(--line-2);color:var(--steel)">📎 Прикрепить файл</div></div>
+      <button class="btn btn-primary btn-block" onclick="sendOrder()">Отправить на расчёт</button>
+      <p class="cs-note" style="margin-top:10px">Спецификация прикрепится к заявке автоматически.</p>
+    </div>`;
+}
+function sendOrder(){
+  const num = Math.floor(1000+Math.random()*9000);
+  document.getElementById('cartSide').innerHTML = `
+    <div class="form-ok" style="background:var(--amber-l);border-color:var(--amber);color:var(--ink)">
+      <b style="color:var(--amber-d)">Заявка №${num} принята</b>
+      Менеджер пришлёт точный расчёт и сроки в течение рабочего дня. Спецификация продублирована на ваш e-mail. (Демо — без реальной отправки.)
+    </div>
+    <button class="btn btn-block" style="margin-top:14px" onclick="CART=[];updateCartCount();go('catalog')">Вернуться в каталог</button>`;
+}
+function exportSpec(){
+  let csv='Наименование;Типоразмер;Цвет RAL;Кол-во,шт;Цена от,руб\n';
+  CART.forEach(it=>{const p=prodById(it.id);csv+=`${p.name};${it.size};${it.ral};${it.qty};${p.price*it.qty}\n`;});
+  csv+=`;;;Итого от;${cartTotal()}\n`;
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='specifikaciya.csv';a.click();
+}
+
+/* ---- zastrojshchikam ---- */
+function viewZastr(){
+  return pageHead('Металлоизделия для застройщиков под объект','Серийное производство корзин, МАФов и нестандарта в едином стиле для жилого комплекса. Расчёт по проекту фасада, отгрузка партиями, документы для приёмки.',[['home','Главная'],['','Застройщикам']])
+  +`<section><div class="container">
+    <div class="sec-head"><div><span class="sec-num">01</span><h2>Что поставляем на объект</h2></div></div>
+    <div class="tiles4">
+      ${[['korziny','Корзины и экраны','Наружные блоки сплит-систем'],['maf','МАФы','Благоустройство двора'],['yaschiki','Почтовые блоки','Подъезды МКД'],['metall','Кассеты, козырьки, ограждения','Фасад и входные группы']].map(t=>`
+        <div class="tile" style="cursor:pointer" onclick="go('dir','${t[0]}')">${ph(t[1],'r-43')}<h3>${t[1]}</h3><p>${t[2]}</p></div>`).join('')}
+    </div></div></section>
+
+    <section style="background:var(--paper2)"><div class="container">
+      <div class="why-grid" style="background:var(--line);border-color:var(--line)">
+        <div class="why-card" style="background:var(--paper);color:var(--ink)"><div class="n">Фасады</div><h3 style="color:var(--ink)">Под любой фасад</h3><p style="color:var(--steel)">Вентфасад, штукатурный, навесной. Подбор крепления и глубины короба.</p></div>
+        <div class="why-card" style="background:var(--paper);color:var(--ink)"><div class="n">Объём</div><h3 style="color:var(--ink)">Серия и сроки</h3><p style="color:var(--steel)">Выпуск одного типоразмера, фиксированная цена на партию, отгрузка под этапы стройки.</p></div>
+        <div class="why-card" style="background:var(--paper);color:var(--ink)"><div class="n">Цвет</div><h3 style="color:var(--ink)">Единый RAL</h3><p style="color:var(--steel)">Все изделия в одном цвете под колористику проекта.</p></div>
+        <div class="why-card" style="background:var(--paper);color:var(--ink)"><div class="n">Закон</div><h3 style="color:var(--ink)">Документы</h3><p style="color:var(--steel)">Паспорта, сертификаты, закрывающие. 44-ФЗ / 223-ФЗ и тендеры.</p></div>
+      </div></div></section>
+
+    <section><div class="container"><div class="split">
+      <div>
+        <span class="sec-num">02</span><h2 style="font-size:32px;margin-bottom:16px">Расчёт по ТЗ за 1 день</h2>
+        <p style="font-size:17px">Пришлите проект фасада или чертёж — конструкторский отдел доработает узлы и подготовит расчёт на весь объём с ценой за партию и сроками.</p>
+        <div class="stats" style="margin-top:24px">
+          <div class="stat"><b>1<i> день</i></b><span>на расчёт по ТЗ</span></div>
+          <div class="stat"><b>RAL</b><span>любой цвет под фасад</span></div>
+        </div>
+      </div>
+      ${quickFormPanel('Заявка для объекта','Поля под B2B: компания, объём, тип фасада, город.')}
+    </div></div></section>
+
+    <section style="background:var(--ink);color:#fff"><div class="container">
+      <div class="sec-head"><div><span class="sec-num">03</span><h2 style="color:#fff">Кейсы по объектам</h2></div></div>
+      <div class="tiles3">
+        ${['ЖК «Волга-Сити», Саратов — 240 корзин, единый RAL 7016, 3 недели','Двор ЖК, Москва — 18 скамей и 24 урны металл+дерево','ЖК «Премьер», Балаково — почтовые блоки на 9 подъездов'].map(t=>`
+          <div class="tile" style="background:var(--ink2);border:1px solid rgba(255,255,255,.1)">${ph(t,'r-43')}<p style="color:#C4C9CE;margin-top:14px">${t}</p></div>`).join('')}
+      </div></div></section>
+
+    <section><div class="container">
+      <div class="sec-head"><div><span class="sec-num">04</span><h2>Вопросы закупщика</h2></div></div>
+      <div style="max-width:820px">
+        ${[['Какая минимальная партия?','Работаем как с единичными изделиями, так и с сериями на весь объект. Под застройщика выгоднее серия одного типоразмера.'],
+           ['Какие сроки на серию?','Зависит от объёма и загрузки; ориентир по конкретному объекту даём вместе с расчётом в течение рабочего дня.'],
+           ['Что с документами?','Паспорта изделий, сертификаты на металл и покрытие, закрывающие документы. Работаем по 44-ФЗ / 223-ФЗ.'],
+           ['Считаете логистику в регион?','Да, отгрузка по всей России транспортными компаниями; стоимость доставки входит в расчёт.'],
+           ['Можно образец?','Да, по запросу изготовим образец перед запуском серии.']].map(f=>`
+          <details class="faq-item"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}
+      </div></div></section>`;
+}
+
+/* ---- proizvodstvo ---- */
+function viewProiz(){
+  return pageHead('Собственное производство в Балаково','Полный цикл на одной площадке — без подрядчиков и посредников.',[['home','Главная'],['','Производство']])
+  +`<section><div class="container">
+    <div class="tiles3" style="grid-template-columns:repeat(5,1fr)">
+      ${[['Лазерная резка','до 6 мм по стали'],['Гибка','листогиб до 3 м'],['Сварка','полуавтомат, аргон'],['Порошковая окраска','камера, любой RAL'],['Цех деревообработки','наше отличие']].map(t=>`
+        <div class="tile">${ph(t[0],'r-43')}<h3 style="font-size:16px">${t[0]}</h3><p>${t[1]}</p></div>`).join('')}
+    </div>
+    <div class="stats" style="margin-top:40px">
+      <div class="stat"><b>3 200<i> м²</i></b><span>площадь цехов</span></div>
+      <div class="stat"><b>6<i> мм</i></b><span>толщина реза</span></div>
+      <div class="stat"><b>3<i> м</i></b><span>длина гибки</span></div>
+      <div class="stat"><b>RAL</b><span>любой цвет окраски</span></div>
+    </div>
+    <p style="font-size:12.5px;color:var(--steel);margin-top:12px">Цифры — пример, заменим на ваши реальные данные.</p>
+    <div class="split" style="margin-top:56px">
+      <div><span class="sec-num">Цех деревообработки</span><h2 style="font-size:30px;margin-bottom:14px">Металл и дерево на одной площадке</h2>
+        <p style="font-size:17px">Собственный цех деревообработки позволяет делать комбинированные изделия — скамьи, перголы, кашпо, накладки для МАФ — без сторонних подрядчиков. Дерево сушим, обрабатываем и покрываем сами.</p>
+        <button class="btn btn-primary" style="margin-top:18px" onclick="go('dir','derevo')">Изделия металл + дерево →</button></div>
+      ${ph('Цех деревообработки','r-43')}
+    </div>
+    <div style="margin-top:56px;border-top:1px solid var(--line);padding-top:40px">
+      <div class="split">
+        ${quickFormPanel('Лазерная резка и гибка по вашим чертежам','Пришлите чертёж — рассчитаем резку и гибку как услугу.')}
+        <div><h2 style="font-size:28px;margin-bottom:14px">Услуги на сторону</h2>
+          <p style="font-size:16px">Берём в работу лазерную резку и гибку по чертежам заказчика. Принимаем файлы DXF/DWG, поможем доработать раскрой.</p>
+          <ul class="prose" style="margin-left:18px;margin-top:12px"><li>Лазерная резка листа</li><li>Гибка на листогибе</li><li>Сварка и покраска под ключ</li></ul></div>
+      </div>
+    </div>
+  </div></section>`;
+}
+
+/* ---- projects ---- */
+function viewProjects(){
+  const items=[['ЖК «Волга-Сити», Саратов','Корзины для кондиционеров','240 шт · RAL 7016'],
+    ['Благоустройство двора, Москва','МАФ: скамьи, урны','42 изделия'],
+    ['ЖК «Премьер», Балаково','Почтовые блоки','9 подъездов'],
+    ['Бизнес-центр, Саратов','Козырьки и кассеты','Нестандарт по чертежу'],
+    ['Набережная, Балаково','Скамьи металл+дерево','24 шт'],
+    ['ЖК «Гранд», Москва','Корзины и экраны','310 шт']];
+  return pageHead('Проекты и объекты','Изделия, которые мы производили для жилых и коммерческих объектов по всей России.',[['home','Главная'],['','Проекты']])
+  +`<section><div class="container">
+    <div class="catbar"><span class="cnt">${items.length} объектов</span>
+      <select><option>Все направления</option>${DIRS.map(d=>`<option>${d.name}</option>`).join('')}</select></div>
+    <div class="tiles3">
+      ${items.map(it=>`<div class="tile" style="padding:0">${ph(it[0],'r-43')}
+        <div style="padding:20px"><h3 style="font-size:17px;margin-bottom:6px">${it[0]}</h3>
+        <p style="color:var(--steel)">${it[1]} · ${it[2]}</p></div></div>`).join('')}
+    </div></div></section>`;
+}
+
+/* ---- about ---- */
+function viewAbout(){
+  return pageHead('О компании','Завод металлоконструкций полного цикла. Производим металлоизделия для застройщиков и бизнеса с 2011 года.',[['home','Главная'],['','О компании']])
+  +`<section><div class="container"><div class="split">
+    <div class="prose"><p style="font-size:18px">СТАЛЬПРОМ — производитель металлоизделий с собственной площадкой в Балаково. Делаем корзины для кондиционеров, МАФы, почтовые ящики, фасадные и нестандартные изделия.</p>
+      <p>Полный цикл на одной площадке: проектирование, лазерная резка, гибка, сварка, порошковая окраска и собственный цех деревообработки. Это позволяет держать цену, сроки и единое качество — особенно на объёмных заказах для застройщиков.</p>
+      <h3>Чем мы отличаемся</h3>
+      <ul><li>Производитель, а не посредник</li><li>Свой металл и свой цех дерева</li><li>Расчёт по ТЗ за 1 день, КБ дорабатывает чертежи</li><li>Отгрузка по всей России, офис в Москве</li></ul>
+    </div>
+    ${ph('Команда / производство','r-43')}
+  </div>
+  <div class="stats" style="margin-top:48px">
+    <div class="stat"><b>2011</b><span>год основания</span></div>
+    <div class="stat"><b>3 200<i> м²</i></b><span>производство</span></div>
+    <div class="stat"><b>5</b><span>направлений продукции</span></div>
+    <div class="stat"><b>РФ</b><span>география поставок</span></div>
+  </div></div></section>`;
+}
+
+/* ---- contacts ---- */
+function viewContacts(){
+  return pageHead('Контакты','Производство в Балаково, офис в Москве. Отгрузка по всей России.',[['home','Главная'],['','Контакты']])
+  +`<section><div class="container">
+    <div class="cnt-grid">
+      <div class="cnt-cell"><div class="lbl">Отдел продаж</div><div class="v">+7 (000) 000-00-00</div><div class="s">Пн–Пт 8:00–18:00</div></div>
+      <div class="cnt-cell"><div class="lbl">Конструкторский отдел</div><div class="v">+7 (000) 000-00-01</div><div class="s">Расчёт по ТЗ за 1 день</div></div>
+      <div class="cnt-cell"><div class="lbl">Производство</div><div class="v">г. Балаково</div><div class="s">ул. Промышленная, 00 · самовывоз</div></div>
+      <div class="cnt-cell"><div class="lbl">Офис</div><div class="v">г. Москва</div><div class="s">ул. Примерная, 00, офис 00</div></div>
+      <div class="cnt-cell"><div class="lbl">Почта</div><div class="v" style="font-size:18px">info@stalprom.ru</div><div class="s">для заявок и тендеров</div></div>
+      <div class="cnt-cell"><div class="lbl">Мессенджеры</div><div class="v" style="font-size:18px">WhatsApp · Telegram</div><div class="s">быстрый ответ менеджера</div></div>
+    </div>
+    ${ph('Карта · Балаково и Москва','r-21')}
+    <div style="margin-top:30px"><h2 style="font-size:24px;margin-bottom:16px">Реквизиты компании</h2>
+      <div class="reqs"><table style="width:100%;border-collapse:collapse">
+        <tr><td>Наименование</td><td>ООО «СТАЛЬПРОМ»</td></tr>
+        <tr><td>ИНН / КПП</td><td>0000000000 / 000000000</td></tr>
+        <tr><td>ОГРН</td><td>0000000000000</td></tr>
+        <tr><td>Юр. адрес</td><td>г. Балаково, ул. Промышленная, 00</td></tr>
+        <tr><td>Банк</td><td>наименование банка</td></tr>
+        <tr><td>Р/с</td><td>00000000000000000000</td></tr>
+      </table></div>
+      <p style="font-size:12.5px;color:var(--steel);margin-top:12px">Реквизиты и контакты — пример, заменим на ваши.</p>
+    </div>
+  </div></section>`;
+}
+
+/* ---- shared page head ---- */
+function pageHead(title, sub, crumbs, hideTitle){
+  const cr = crumbs.map((c,i)=>{
+    if(i===crumbs.length-1) return `<span>${c[1]}</span>`;
+    if(c[0].startsWith('dir:')) return `<a onclick="go('dir','${c[0].slice(4)}')">${c[1]}</a> / `;
+    return `<a onclick="go('${c[0]}')">${c[1]}</a> / `;
+  }).join('');
+  return `<div class="page-head"><div class="container"><div class="crumbs">${cr}</div>${hideTitle?'':`<h1>${title}</h1>${sub?`<p>${sub}</p>`:''}`}</div></div>`;
+}
+
+/* ---- modal ---- */
+function openModal(){
+  document.getElementById('modalBody').innerHTML = quickFormPanel('Расчёт по ТЗ','Прикрепите ТЗ или набросок — посчитаем стоимость и сроки.').replace('id="qf"','id="mf"').replace("submitForm('qf')","submitForm('mf')");
+  document.getElementById('modal').classList.add('on');
+}
+function closeModal(){document.getElementById('modal').classList.remove('on');}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+
+/* ---- toast ---- */
+function toast(msg){
+  let t=document.createElement('div');
+  t.textContent=msg;
+  t.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:13px 22px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:13px;z-index:300;border-radius:2px;border-left:3px solid var(--amber)';
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),1800);
+}
+
+/* init */
+go('home');
+</script>
+</body>
+</html>
